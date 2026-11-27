@@ -1,0 +1,2126 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AIMFLESH REKRUTMENT | AMF Free Fire Community</title>
+    <style>
+        /* ==========================================================================
+           1. RESET & DESIGN TOKENS (ESPORTS DARK THEME)
+           ========================================================================== */
+        :root {
+            --bg-main: #0b090a;
+            --bg-card: #141113;
+            --bg-card-hover: #1b1619;
+            --bg-input: #0e0c0d;
+            --border-subtle: rgba(255, 255, 255, 0.08);
+            --border-accent: rgba(255, 59, 29, 0.45);
+            --accent-red: #ff3b1d;
+            --accent-orange: #ff7b00;
+            --accent-emerald: #10b981;
+            --text-primary: #f8fafc;
+            --text-secondary: #a1a1aa;
+            --text-muted: #71717a;
+            --gradient-fire: linear-gradient(135deg, #ff3b1d 0%, #ff7b00 100%);
+            --shadow-glow: 0 10px 30px -5px rgba(255, 59, 29, 0.25);
+            --radius-lg: 18px;
+            --radius-md: 12px;
+            --radius-sm: 8px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image:
+                radial-gradient(circle at 15% 10%, rgba(255, 59, 29, 0.16) 0%, transparent 45%),
+                radial-gradient(circle at 85% 30%, rgba(255, 123, 0, 0.12) 0%, transparent 45%),
+                linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+        }
+
+        /* ==========================================================================
+           2. NAVIGATION BAR
+           ========================================================================== */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(11, 9, 10, 0.88);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .nav-container {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0.85rem 1.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            text-decoration: none;
+            color: var(--text-primary);
+        }
+
+        .brand-logo {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: var(--gradient-fire);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 14px rgba(255, 59, 29, 0.4);
+            flex-shrink: 0;
+        }
+
+        .brand-title {
+            font-weight: 900;
+            font-size: 1.15rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        .brand-title span {
+            color: var(--accent-red);
+        }
+
+        .brand-tag {
+            font-size: 0.65rem;
+            font-weight: 800;
+            letter-spacing: 0.1em;
+            padding: 0.2rem 0.5rem;
+            border-radius: 6px;
+            background: rgba(255, 59, 29, 0.15);
+            color: var(--accent-orange);
+            border: 1px solid rgba(255, 59, 29, 0.35);
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .nav-link-text {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.82rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            transition: color 0.2s;
+        }
+
+        .nav-link-text:hover {
+            color: var(--accent-orange);
+        }
+
+        .btn-nav {
+            background: var(--gradient-fire);
+            color: #fff;
+            text-decoration: none;
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            padding: 0.55rem 0.95rem;
+            border-radius: var(--radius-sm);
+            text-transform: uppercase;
+            box-shadow: 0 4px 14px rgba(255, 59, 29, 0.3);
+            transition: transform 0.2s, filter 0.2s;
+        }
+
+        .btn-nav:hover {
+            filter: brightness(1.1);
+            transform: translateY(-1px);
+        }
+
+        @media (max-width: 540px) {
+            .brand-tag, .nav-link-text {
+                display: none;
+            }
+        }
+
+        /* ==========================================================================
+           3. HERO & VISI SECTION
+           ========================================================================== */
+        .container {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0 1.25rem;
+        }
+
+        .hero {
+            padding: 3rem 0 2.5rem;
+            text-align: center;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.4rem 1rem;
+            border-radius: 999px;
+            background: rgba(20, 17, 19, 0.9);
+            border: 1px solid var(--border-accent);
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.14em;
+            color: var(--accent-orange);
+            text-transform: uppercase;
+            margin-bottom: 1.25rem;
+            box-shadow: 0 0 20px rgba(255, 59, 29, 0.15);
+        }
+
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent-red);
+            box-shadow: 0 0 10px var(--accent-red);
+            animation: pulseAnim 1.8s infinite;
+        }
+
+        @keyframes pulseAnim {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.45; transform: scale(1.35); }
+        }
+
+        .hero-title {
+            font-size: clamp(2rem, 6vw, 3.6rem);
+            font-weight: 900;
+            line-height: 1.12;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+            margin-bottom: 1.1rem;
+        }
+
+        .hero-title .highlight {
+            display: block;
+            background: linear-gradient(90deg, #ff3b1d, #ff7b00, #ffb703);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 30px rgba(255, 59, 29, 0.35);
+        }
+
+        .hero-subtitle {
+            max-width: 680px;
+            margin: 0 auto 1.75rem;
+            color: #d4d4d8;
+            font-size: 1rem;
+            line-height: 1.65;
+        }
+
+        .pill-pepeng {
+            display: inline-block;
+            padding: 0.15rem 0.6rem;
+            border-radius: 6px;
+            background: rgba(255, 59, 29, 0.18);
+            border: 1px solid rgba(255, 59, 29, 0.45);
+            color: var(--accent-orange);
+            font-weight: 800;
+            letter-spacing: 0.04em;
+        }
+
+        .visi-card {
+            max-width: 780px;
+            margin: 0 auto 2rem;
+            background: linear-gradient(145deg, rgba(25, 20, 23, 0.95), rgba(14, 11, 13, 0.98));
+            border: 1px solid var(--border-accent);
+            border-radius: var(--radius-lg);
+            padding: 1.35rem 1.5rem;
+            text-align: left;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            box-shadow: var(--shadow-glow);
+        }
+
+        .visi-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: rgba(255, 59, 29, 0.15);
+            border: 1px solid rgba(255, 59, 29, 0.35);
+            color: var(--accent-orange);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .visi-label {
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 0.12em;
+            color: var(--accent-orange);
+            text-transform: uppercase;
+            margin-bottom: 0.35rem;
+        }
+
+        .visi-text {
+            color: #e4e4e7;
+            font-size: 0.95rem;
+        }
+
+        .visi-text .danger-bold {
+            color: var(--accent-red);
+            font-weight: 800;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.85rem;
+        }
+
+        .btn-primary, .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.55rem;
+            padding: 0.85rem 1.5rem;
+            border-radius: var(--radius-md);
+            font-size: 0.9rem;
+            font-weight: 800;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary {
+            background: var(--gradient-fire);
+            color: #fff;
+            box-shadow: 0 8px 22px rgba(255, 59, 29, 0.32);
+        }
+
+        .btn-primary:hover {
+            filter: brightness(1.08);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: var(--bg-card);
+            color: var(--text-primary);
+            border: 1px solid var(--border-subtle);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent-orange);
+            background: var(--bg-card-hover);
+        }
+
+        @media (max-width: 540px) {
+            .btn-primary, .btn-secondary {
+                width: 100%;
+            }
+            .visi-card {
+                flex-direction: column;
+                padding: 1.15rem;
+            }
+        }
+
+        /* ==========================================================================
+           4. SYARAT JOIN CHECKLIST SECTION
+           ========================================================================== */
+        .section {
+            padding: 2.5rem 0;
+        }
+
+        .section-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 1.25rem;
+            margin-bottom: 1.75rem;
+        }
+
+        .section-eyebrow {
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 0.14em;
+            color: var(--accent-orange);
+            text-transform: uppercase;
+            margin-bottom: 0.25rem;
+        }
+
+        .section-title {
+            font-size: clamp(1.5rem, 4vw, 2.2rem);
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        .section-title span {
+            color: var(--accent-red);
+        }
+
+        .section-desc {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-top: 0.25rem;
+        }
+
+        /* Progress Card */
+        .progress-box {
+            width: 100%;
+            max-width: 390px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 1.1rem 1.25rem;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+        }
+
+        .progress-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.55rem;
+            font-size: 0.82rem;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .progress-count {
+            color: var(--accent-orange);
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 10px;
+            background: var(--bg-input);
+            border-radius: 999px;
+            overflow: hidden;
+            border: 1px solid var(--border-subtle);
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: var(--gradient-fire);
+            border-radius: 999px;
+            transition: width 0.3s ease;
+        }
+
+        .progress-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 0.65rem;
+            gap: 0.5rem;
+        }
+
+        .progress-status {
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+        }
+
+        .btn-check-all {
+            background: rgba(255, 123, 0, 0.14);
+            color: var(--accent-orange);
+            border: 1px solid rgba(255, 123, 0, 0.35);
+            padding: 0.35rem 0.7rem;
+            border-radius: 8px;
+            font-size: 0.74rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .btn-check-all:hover {
+            background: var(--accent-orange);
+            color: #fff;
+        }
+
+        /* Grid 9 Syarat */
+        .syarat-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+        }
+
+        @media (max-width: 900px) {
+            .syarat-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 580px) {
+            .syarat-grid {
+                grid-template-columns: 1fr;
+            }
+            .progress-box {
+                max-width: 100%;
+            }
+        }
+
+        .syarat-card {
+            background: linear-gradient(155deg, rgba(22, 18, 21, 0.95), rgba(14, 12, 13, 0.98));
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 1.25rem;
+            cursor: pointer;
+            user-select: none;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .syarat-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(255, 123, 0, 0.45);
+        }
+
+        .syarat-card.checked {
+            border-color: var(--accent-red);
+            background: linear-gradient(155deg, rgba(255, 59, 29, 0.12), rgba(16, 13, 15, 0.98));
+            box-shadow: 0 0 22px rgba(255, 59, 29, 0.2);
+        }
+
+        .syarat-card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 0.9rem;
+        }
+
+        .syarat-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-subtle);
+            color: var(--accent-orange);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .syarat-card.checked .syarat-icon {
+            background: var(--gradient-fire);
+            color: #fff;
+            border-color: transparent;
+        }
+
+        .syarat-meta {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .syarat-tag {
+            font-size: 0.65rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            padding: 0.2rem 0.5rem;
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-secondary);
+            border: 1px solid var(--border-subtle);
+        }
+
+        .syarat-checkbox {
+            width: 24px;
+            height: 24px;
+            border-radius: 7px;
+            border: 2px solid #3f3f46;
+            background: var(--bg-input);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: transparent;
+            transition: all 0.2s;
+        }
+
+        .syarat-card.checked .syarat-checkbox {
+            background: var(--accent-red);
+            border-color: var(--accent-red);
+            color: #fff;
+        }
+
+        .syarat-title {
+            font-size: 0.98rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            letter-spacing: 0.02em;
+            margin-bottom: 0.35rem;
+        }
+
+        .syarat-desc {
+            font-size: 0.83rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        .syarat-footer {
+            margin-top: 1rem;
+            padding-top: 0.7rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .syarat-card.checked .syarat-footer {
+            color: var(--accent-orange);
+        }
+
+        /* ==========================================================================
+           5. REGISTRATION FORM & FORMAT PREVIEW SECTION
+           ========================================================================== */
+        .form-wrapper {
+            background: linear-gradient(160deg, rgba(22, 18, 21, 0.96), rgba(11, 9, 10, 0.98));
+            border: 1px solid var(--border-accent);
+            border-radius: 24px;
+            padding: 2rem 1.5rem;
+            box-shadow: var(--shadow-glow);
+        }
+
+        @media (min-width: 768px) {
+            .form-wrapper {
+                padding: 2.5rem;
+            }
+        }
+
+        .form-header {
+            text-align: center;
+            max-width: 640px;
+            margin: 0 auto 2.25rem;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1.35fr 1fr;
+            gap: 2rem;
+            align-items: start;
+        }
+
+        @media (max-width: 920px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .form-group-card {
+            background: rgba(14, 12, 13, 0.85);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 1.25rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .group-title {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.92rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-primary);
+            padding-bottom: 0.75rem;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .group-title svg {
+            color: var(--accent-orange);
+        }
+
+        .input-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.85rem;
+            margin-bottom: 0.85rem;
+        }
+
+        .input-row-3 {
+            display: grid;
+            grid-template-columns: 1.5fr 0.7fr 1.1fr;
+            gap: 0.85rem;
+            margin-bottom: 0.85rem;
+        }
+
+        @media (max-width: 600px) {
+            .input-row, .input-row-3 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .field {
+            margin-bottom: 0.85rem;
+        }
+
+        .field:last-child {
+            margin-bottom: 0;
+        }
+
+        .field label {
+            display: block;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #d4d4d8;
+            margin-bottom: 0.4rem;
+        }
+
+        .req {
+            color: var(--accent-red);
+        }
+
+        .input-control {
+            width: 100%;
+            background: var(--bg-input);
+            border: 1px solid #27272a;
+            border-radius: var(--radius-md);
+            padding: 0.78rem 0.95rem;
+            color: var(--text-primary);
+            font-size: 0.92rem;
+            font-family: inherit;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .input-control:focus {
+            border-color: var(--accent-red);
+            box-shadow: 0 0 0 3px rgba(255, 59, 29, 0.16);
+        }
+
+        .input-control::placeholder {
+            color: var(--text-muted);
+        }
+
+        textarea.input-control {
+            resize: vertical;
+            min-height: 86px;
+        }
+
+        .level-warning {
+            display: none;
+            margin-top: 0.4rem;
+            font-size: 0.76rem;
+            font-weight: 700;
+            color: #f87171;
+        }
+
+        .level-warning.show {
+            display: block;
+        }
+
+        /* Gender Toggle Buttons */
+        .choice-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
+        }
+
+        @media (max-width: 520px) {
+            .choice-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .choice-btn {
+            background: var(--bg-input);
+            border: 1px solid #27272a;
+            border-radius: var(--radius-md);
+            padding: 0.85rem 1rem;
+            color: var(--text-secondary);
+            font-size: 0.84rem;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            transition: all 0.2s;
+            text-align: left;
+        }
+
+        .choice-btn:hover {
+            border-color: #3f3f46;
+            color: var(--text-primary);
+        }
+
+        .choice-btn.active {
+            border-color: var(--accent-red);
+            background: rgba(255, 59, 29, 0.14);
+            color: #fff;
+            box-shadow: 0 0 16px rgba(255, 59, 29, 0.18);
+        }
+
+        /* Upload Dropzones */
+        .upload-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.9rem;
+        }
+
+        @media (max-width: 580px) {
+            .upload-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .upload-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 175px;
+            background: var(--bg-input);
+            border: 2px dashed #3f3f46;
+            border-radius: var(--radius-md);
+            padding: 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .upload-box:hover {
+            border-color: var(--accent-orange);
+            background: rgba(255, 123, 0, 0.04);
+        }
+
+        .upload-box.has-file {
+            border-style: solid;
+            border-color: var(--accent-emerald);
+            background: rgba(16, 185, 129, 0.06);
+        }
+
+        .upload-icon-circle {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            background: rgba(255, 59, 29, 0.14);
+            color: var(--accent-orange);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 0.6rem;
+        }
+
+        .upload-title {
+            font-size: 0.84rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .upload-hint {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            margin-top: 0.25rem;
+        }
+
+        .preview-wrap {
+            display: none;
+            width: 100%;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .preview-wrap.show {
+            display: flex;
+        }
+
+        .preview-img {
+            max-height: 125px;
+            max-width: 100%;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            object-fit: cover;
+        }
+
+        .preview-filename {
+            font-size: 0.72rem;
+            color: #34d399;
+            font-weight: 600;
+            max-width: 100%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .preview-change {
+            font-size: 0.72rem;
+            font-weight: 800;
+            color: var(--accent-orange);
+            text-transform: uppercase;
+            text-decoration: underline;
+        }
+
+        /* Admin Selector Buttons (Tanpa Nomor Telepon) */
+        .admin-btn {
+            background: var(--bg-input);
+            border: 1px solid #27272a;
+            border-radius: var(--radius-md);
+            padding: 0.9rem 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            transition: all 0.2s;
+            text-align: left;
+            color: var(--text-secondary);
+        }
+
+        .admin-btn.active {
+            border-color: var(--accent-red);
+            background: rgba(255, 59, 29, 0.14);
+            color: #fff;
+            box-shadow: 0 0 18px rgba(255, 59, 29, 0.2);
+        }
+
+        .admin-info {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .wa-badge-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 9px;
+            background: rgba(16, 185, 129, 0.16);
+            color: #34d399;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .admin-name {
+            display: block;
+            font-size: 0.88rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            letter-spacing: 0.04em;
+        }
+
+        .admin-sub {
+            display: block;
+            font-size: 0.72rem;
+            color: var(--text-secondary);
+        }
+
+        .radio-dot {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 2px solid #52525b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .admin-btn.active .radio-dot {
+            border-color: var(--accent-orange);
+        }
+
+        .admin-btn.active .radio-dot::after {
+            content: "";
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--accent-orange);
+        }
+
+        /* Submit & Copy Action Row */
+        .submit-row {
+            display: flex;
+            gap: 0.75rem;
+            margin-top: 1.25rem;
+        }
+
+        @media (max-width: 540px) {
+            .submit-row {
+                flex-direction: column;
+            }
+        }
+
+        .btn-copy {
+            background: #1c191b;
+            border: 1px solid #3f3f46;
+            color: var(--text-primary);
+            padding: 0.95rem 1.2rem;
+            border-radius: var(--radius-md);
+            font-size: 0.84rem;
+            font-weight: 800;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            transition: all 0.2s;
+        }
+
+        .btn-copy:hover {
+            border-color: var(--accent-orange);
+            background: #262124;
+        }
+
+        .btn-submit-wa {
+            flex: 1;
+            background: var(--gradient-fire);
+            border: none;
+            color: #fff;
+            padding: 1rem 1.4rem;
+            border-radius: var(--radius-md);
+            font-size: 0.92rem;
+            font-weight: 900;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+            box-shadow: 0 8px 25px rgba(255, 59, 29, 0.35);
+            transition: all 0.2s;
+        }
+
+        .btn-submit-wa:hover {
+            filter: brightness(1.08);
+            transform: translateY(-2px);
+        }
+
+        /* Live Format Preview Card */
+        .preview-card {
+            background: rgba(14, 12, 13, 0.92);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 1.25rem;
+            position: sticky;
+            top: 82px;
+        }
+
+        .preview-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            padding-bottom: 0.75rem;
+            margin-bottom: 0.85rem;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .dots {
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+        }
+
+        .dot-r { background: #ef4444; }
+        .dot-y { background: #f59e0b; }
+        .dot-g { background: #10b981; }
+
+        .preview-label {
+            font-size: 0.76rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            margin-left: 0.35rem;
+        }
+
+        .target-pill {
+            font-size: 0.68rem;
+            font-weight: 800;
+            padding: 0.2rem 0.55rem;
+            border-radius: 6px;
+            background: rgba(255, 123, 0, 0.16);
+            color: var(--accent-orange);
+            border: 1px solid rgba(255, 123, 0, 0.35);
+        }
+
+        .format-output {
+            background: #090809;
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: var(--radius-md);
+            padding: 1rem;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.78rem;
+            line-height: 1.55;
+            color: #e4e4e7;
+            white-space: pre-wrap;
+            word-break: break-word;
+            max-height: 440px;
+            overflow-y: auto;
+            user-select: all;
+        }
+
+        .preview-note {
+            margin-top: 0.85rem;
+            padding: 0.75rem;
+            border-radius: var(--radius-sm);
+            background: rgba(245, 158, 11, 0.1);
+            border: 1px solid rgba(245, 158, 11, 0.28);
+            font-size: 0.75rem;
+            color: #fde68a;
+            line-height: 1.5;
+        }
+
+        /* ==========================================================================
+           6. FOOTER, TOAST & MODAL
+           ========================================================================== */
+        .footer {
+            margin-top: 3rem;
+            border-top: 1px solid var(--border-subtle);
+            padding: 2rem 1.25rem;
+            text-align: center;
+        }
+
+        .footer-brand {
+            font-weight: 900;
+            font-size: 1.05rem;
+            letter-spacing: 0.06em;
+            margin-bottom: 0.35rem;
+        }
+
+        .footer-brand span {
+            color: var(--accent-red);
+        }
+
+        .footer-sub {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 1.25rem;
+            right: 1.25rem;
+            left: 1.25rem;
+            max-width: 400px;
+            margin-left: auto;
+            z-index: 100;
+            background: #181416;
+            border: 1px solid var(--accent-red);
+            border-radius: var(--radius-md);
+            padding: 0.9rem 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.6);
+            transform: translateY(140%);
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .toast-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            background: rgba(255, 59, 29, 0.18);
+            color: var(--accent-orange);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .toast.error .toast-icon {
+            background: rgba(239, 68, 68, 0.2);
+            color: #f87171;
+        }
+
+        .toast-title {
+            font-size: 0.8rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: var(--accent-orange);
+        }
+
+        .toast.error .toast-title {
+            color: #f87171;
+        }
+
+        .toast-msg {
+            font-size: 0.76rem;
+            color: #d4d4d8;
+        }
+
+        /* Confirmation Modal */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 90;
+            background: rgba(0, 0, 0, 0.84);
+            backdrop-filter: blur(6px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1.25rem;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-card {
+            background: #120f11;
+            border: 1px solid var(--border-accent);
+            border-radius: 20px;
+            max-width: 440px;
+            width: 100%;
+            padding: 1.65rem;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+            text-align: center;
+        }
+
+        .modal-wa-icon {
+            width: 54px;
+            height: 54px;
+            border-radius: 14px;
+            background: rgba(16, 185, 129, 0.15);
+            border: 1px solid rgba(16, 185, 129, 0.4);
+            color: #34d399;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+        }
+
+        .modal-title {
+            font-size: 1.15rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            margin-bottom: 0.45rem;
+        }
+
+        .modal-desc {
+            font-size: 0.85rem;
+            color: #d4d4d8;
+            margin-bottom: 1rem;
+        }
+
+        .modal-desc strong {
+            color: var(--accent-orange);
+        }
+
+        .modal-steps {
+            background: #0b090a;
+            border: 1px solid rgba(245, 158, 11, 0.35);
+            border-radius: var(--radius-md);
+            padding: 0.95rem;
+            text-align: left;
+            font-size: 0.78rem;
+            color: #fef3c7;
+            margin-bottom: 1.25rem;
+        }
+
+        .modal-steps-title {
+            font-weight: 800;
+            color: #fbbf24;
+            text-transform: uppercase;
+            margin-bottom: 0.4rem;
+            letter-spacing: 0.04em;
+        }
+
+        .modal-steps p {
+            margin-bottom: 0.35rem;
+        }
+
+        .modal-steps p:last-child {
+            margin-bottom: 0;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 0.65rem;
+        }
+
+        @media (max-width: 440px) {
+            .modal-actions {
+                flex-direction: column;
+            }
+        }
+
+        .btn-wa-go {
+            flex: 1;
+            background: linear-gradient(135deg, #059669, #10b981);
+            color: #fff;
+            text-decoration: none;
+            padding: 0.85rem 1rem;
+            border-radius: var(--radius-md);
+            font-size: 0.84rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+        }
+
+        .btn-modal-close {
+            background: #27272a;
+            color: #e4e4e7;
+            border: none;
+            padding: 0.85rem 1rem;
+            border-radius: var(--radius-md);
+            font-size: 0.84rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="brand">
+                <div class="brand-logo" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="22" y1="12" x2="18" y2="12"></line>
+                        <line x1="6" y1="12" x2="2" y2="12"></line>
+                        <line x1="12" y1="6" x2="12" y2="2"></line>
+                        <line x1="12" y1="22" x2="12" y2="18"></line>
+                    </svg>
+                </div>
+                <span class="brand-title">AIM<span>FLESH</span></span>
+                <span class="brand-tag">AMF OFFICIAL</span>
+            </a>
+
+            <div class="nav-links">
+                <a href="#syarat" class="nav-link-text">Syarat Join</a>
+                <a href="#daftar" class="btn-nav">Formulir Daftar</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header class="hero">
+        <div class="container">
+            <div class="hero-badge">
+                <span class="pulse-dot"></span>
+                <span>AIMFLESH AMF OFFICIAL • FREE FIRE COMMUNITY</span>
+            </div>
+
+            <h1 class="hero-title">
+                AIMFLESH
+                <span class="highlight">REKRUTMENT</span>
+            </h1>
+
+            <p class="hero-subtitle">
+                Halo temen temen <strong>wellcome to AIMFLESH atau AMF</strong>!
+                Di CC ini kita terkhusus untuk player free fire yang
+                <span class="pill-pepeng">JAGO PEPENG SHOOT</span>.
+            </p>
+
+            <!-- VISI & TUJUAN -->
+            <div class="visi-card">
+                <div class="visi-icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                    </svg>
+                </div>
+                <div>
+                    <div class="visi-label">VISI &amp; TUJUAN KOMUNITAS</div>
+                    <p class="visi-text">
+                        Tujuan dibikin CC ini agar bisa mengasah skill pepeng shoot kita, supaya
+                        <strong>murni Jago</strong> tanpa mengandalkan
+                        <span class="danger-bold">FILE TAMBAHAN</span> atau
+                        <span class="danger-bold">APLIKASI TAMBAHAN</span>.
+                    </p>
+                </div>
+            </div>
+
+            <div class="hero-actions">
+                <a href="#syarat" class="btn-secondary">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff7b00" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="9 11 12 14 22 4"></polyline>
+                        <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                    </svg>
+                    <span>Cek Syarat Join</span>
+                </a>
+                <a href="#daftar" class="btn-primary">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                    </svg>
+                    <span>Isi Format Pendaftaran</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- SYARAT JOIN SECTION -->
+    <section id="syarat" class="section">
+        <div class="container">
+            <div class="section-header">
+                <div>
+                    <div class="section-eyebrow">QUALIFICATION CHECKLIST</div>
+                    <h2 class="section-title">SYARAT <span>JOIN</span> AMF</h2>
+                    <p class="section-desc">Ketuk setiap kartu syarat di bawah untuk menandai syarat yang sudah kamu penuhi.</p>
+                </div>
+
+                <div class="progress-box">
+                    <div class="progress-top">
+                        <span>Kesiapan Join</span>
+                        <span id="readinessText" class="progress-count">0/9 Syarat Terpenuhi</span>
+                    </div>
+                    <div class="progress-track">
+                        <div id="readinessBar" class="progress-fill"></div>
+                    </div>
+                    <div class="progress-bottom">
+                        <span id="readinessBadge" class="progress-status">Centang syarat yang sudah terpenuhi</span>
+                        <button type="button" id="checkAllBtn" class="btn-check-all" onclick="toggleAllSyarat()">Centang Semua Syarat</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="syaratGrid" class="syarat-grid"></div>
+        </div>
+    </section>
+
+    <!-- FORMAT PENDAFTARAN SECTION -->
+    <section id="daftar" class="section">
+        <div class="container">
+            <div class="form-wrapper">
+                <div class="form-header">
+                    <div class="section-eyebrow">OFFICIAL RECRUITMENT FORM</div>
+                    <h2 class="section-title">FORMAT <span>PENDAFTARAN AIMFLESH</span></h2>
+                    <p class="section-desc">
+                        Lengkapi data diri, perkenalan singkat, biodata akun FF, unggah Foto Diri &amp; SS Profile FF, lalu pilih admin untuk langsung mengirim pendaftaran ke WhatsApp.
+                    </p>
+                </div>
+
+                <div class="form-grid">
+                    <!-- KOLOM KIRI: FORMULIR -->
+                    <form id="regForm" onsubmit="event.preventDefault(); handleRegistrationSubmit();">
+
+                        <!-- 1. DATA DIRI & PERKENALAN -->
+                        <div class="form-group-card">
+                            <div class="group-title">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                    <circle cx="12" cy="7" r="4"></circle>
+                                </svg>
+                                <span>1. Data Diri &amp; Perkenalan</span>
+                            </div>
+
+                            <div class="input-row-3">
+                                <div class="field">
+                                    <label for="fullName">Nama Lengkap / Panggilan <span class="req">*</span></label>
+                                    <input type="text" id="fullName" class="input-control" placeholder="Contoh: Raka Pratama" oninput="updatePreview()">
+                                </div>
+                                <div class="field">
+                                    <label for="age">Umur <span class="req">*</span></label>
+                                    <input type="number" id="age" class="input-control" min="10" max="60" placeholder="18" oninput="updatePreview()">
+                                </div>
+                                <div class="field">
+                                    <label for="askot">Askot (Asal Kota) <span class="req">*</span></label>
+                                    <input type="text" id="askot" class="input-control" placeholder="Contoh: Bandung" oninput="updatePreview()">
+                                </div>
+                            </div>
+
+                            <div class="field">
+                                <label for="introText">Perkenalan Diri Singkat <span class="req">*</span></label>
+                                <textarea id="introText" class="input-control" placeholder="Ceritakan singkat tentang dirimu, senjata andalan pepeng shoot (SG2 / Woodpecker / Desert Eagle), dan alasan join AMF..." oninput="updatePreview()"></textarea>
+                            </div>
+                        </div>
+
+                        <!-- 2. DATA AKUN FREE FIRE -->
+                        <div class="form-group-card">
+                            <div class="group-title">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="2" y="6" width="20" height="12" rx="2"></rect>
+                                    <line x1="6" y1="12" x2="10" y2="12"></line>
+                                    <line x1="8" y1="10" x2="8" y2="14"></line>
+                                    <line x1="15" y1="13" x2="15.01" y2="13"></line>
+                                    <line x1="18" y1="11" x2="18.01" y2="11"></line>
+                                </svg>
+                                <span>2. Data Akun Free Fire</span>
+                            </div>
+
+                            <div class="input-row-3">
+                                <div class="field">
+                                    <label for="nickname">Nickname FF <span class="req">*</span></label>
+                                    <input type="text" id="nickname" class="input-control" placeholder="AMF•SHOOOTツ" oninput="updatePreview()">
+                                </div>
+                                <div class="field">
+                                    <label for="ffLevel">Level (Min 50) <span class="req">*</span></label>
+                                    <input type="number" id="ffLevel" class="input-control" min="1" max="100" placeholder="65" oninput="handleLevelInput()">
+                                </div>
+                                <div class="field">
+                                    <label for="ffId">ID Akun FF <span class="req">*</span></label>
+                                    <input type="text" id="ffId" inputmode="numeric" class="input-control" placeholder="1234567890" oninput="updatePreview()">
+                                </div>
+                            </div>
+                            <div id="levelWarning" class="level-warning">
+                                ⚠️ Level akun minimal 50+ untuk mendaftar ke AIMFLESH (AMF)!
+                            </div>
+
+                            <div class="field" style="margin-top: 0.85rem;">
+                                <label>Kategori Optes (Gender) <span class="req">*</span></label>
+                                <div class="choice-grid">
+                                    <button type="button" id="btnCO" class="choice-btn active" onclick="selectGender('CO')">
+                                        <span>COWOK (CO) • POINT 7/5,6</span>
+                                    </button>
+                                    <button type="button" id="btnCE" class="choice-btn" onclick="selectGender('CE')">
+                                        <span>CEWEK (CE) • POINT 7/5</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 3. UPLOAD FOTO DIRI & SS PROFILE FF -->
+                        <div class="form-group-card">
+                            <div class="group-title">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                                    <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                                    <polyline points="21 15 16 10 5 21"></polyline>
+                                </svg>
+                                <span>3. Upload Foto &amp; Screenshot</span>
+                            </div>
+
+                            <div class="upload-grid">
+                                <!-- Foto Diri -->
+                                <div>
+                                    <label style="display:block;font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#d4d4d8;margin-bottom:0.4rem;">
+                                        Upload Foto Diri <span class="req">*</span>
+                                    </label>
+                                    <label for="selfPhotoInput" id="selfPhotoBox" class="upload-box">
+                                        <input type="file" id="selfPhotoInput" accept="image/*" hidden onchange="handleImageUpload(event, 'self')">
+                                        <div id="selfPlaceholder">
+                                            <div class="upload-icon-circle">
+                                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                                    <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                                                    <circle cx="12" cy="13" r="4"></circle>
+                                                </svg>
+                                            </div>
+                                            <div class="upload-title">Pilih Foto Diri</div>
+                                            <div class="upload-hint">Foto wajah/diri asli untuk perkenalan</div>
+                                        </div>
+                                        <div id="selfPreviewWrap" class="preview-wrap">
+                                            <img id="selfPreviewImg" class="preview-img" src="" alt="Preview Foto Diri">
+                                            <div id="selfFileName" class="preview-filename"></div>
+                                            <span class="preview-change">Ganti Foto Diri</span>
+                                        </div>
+                                    </label>
+                                </div>
+
+                                <!-- SS Profile FF -->
+                                <div>
+                                    <label style="display:block;font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#d4d4d8;margin-bottom:0.4rem;">
+                                        Upload SS Profile Akun FF <span class="req">*</span>
+                                    </label>
+                                    <label for="ssProfileInput" id="ssBox" class="upload-box">
+                                        <input type="file" id="ssProfileInput" accept="image/*" hidden onchange="handleImageUpload(event, 'ss')">
+                                        <div id="ssPlaceholder">
+                                            <div class="upload-icon-circle">
+                                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                                    <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+                                                    <line x1="12" y1="18" x2="12.01" y2="18"></line>
+                                                </svg>
+                                            </div>
+                                            <div class="upload-title">Pilih SS Profile FF</div>
+                                            <div class="upload-hint">Wajib terlihat Nickname, ID &amp; Level 50+</div>
+                                        </div>
+                                        <div id="ssPreviewWrap" class="preview-wrap">
+                                            <img id="ssPreviewImg" class="preview-img" src="" alt="Preview SS Profile FF">
+                                            <div id="ssFileName" class="preview-filename"></div>
+                                            <span class="preview-change">Ganti SS Profile</span>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 4. PILIH ADMIN WHATSAPP -->
+                        <div class="form-group-card">
+                            <div class="group-title">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                                </svg>
+                                <span>4. Pilih Admin WhatsApp Tujuan</span>
+                            </div>
+
+                            <div class="choice-grid">
+                                <button type="button" id="btnAdmin1" class="admin-btn active" onclick="selectAdmin('admin1')">
+                                    <span class="admin-info">
+                                        <span class="wa-badge-icon">
+                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                                            </svg>
+                                        </span>
+                                        <span>
+                                            <span class="admin-name">ADMIN 1 AMF</span>
+                                            <span class="admin-sub">Fast Respon Optes</span>
+                                        </span>
+                                    </span>
+                                    <span class="radio-dot"></span>
+                                </button>
+
+                                <button type="button" id="btnAdmin2" class="admin-btn" onclick="selectAdmin('admin2')">
+                                    <span class="admin-info">
+                                        <span class="wa-badge-icon">
+                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                                            </svg>
+                                        </span>
+                                        <span>
+                                            <span class="admin-name">ADMIN 2 AMF</span>
+                                            <span class="admin-sub">Fast Respon Optes</span>
+                                        </span>
+                                    </span>
+                                    <span class="radio-dot"></span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- TOMBOL AKSI -->
+                        <div class="submit-row">
+                            <button type="button" class="btn-copy" onclick="copyFormat()">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ff7b00" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                                <span>Salin Format</span>
+                            </button>
+                            <button type="submit" class="btn-submit-wa">
+                                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                                </svg>
+                                <span>DAFTAR SEKARANG VIA WHATSAPP</span>
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- KOLOM KANAN: PRATINJAU FORMAT -->
+                    <div class="preview-card">
+                        <div class="preview-header">
+                            <div style="display:flex;align-items:center;">
+                                <div class="dots">
+                                    <span class="dot dot-r"></span>
+                                    <span class="dot dot-y"></span>
+                                    <span class="dot dot-g"></span>
+                                </div>
+                                <span class="preview-label">Format Pendaftaran</span>
+                            </div>
+                            <span id="genderTag" class="target-pill">OPTES: 7/5,6</span>
+                        </div>
+
+                        <pre id="formatPreview" class="format-output"></pre>
+
+                        <div class="preview-note">
+                            <strong>Catatan Penting:</strong> Setelah menekan tombol daftar, WhatsApp Admin akan terbuka dengan teks format di atas. Jangan lupa langsung kirim <strong>Foto Diri</strong> dan <strong>SS Profile Akun FF</strong> kamu di chat tersebut!
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-brand">AIM<span>FLESH</span> • AMF COMMUNITY</div>
+        <p class="footer-sub">Pure Pepeng Shoot Skill • No File Tambahan • No Cheat • No Drama</p>
+    </footer>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast" class="toast" role="status" aria-live="polite">
+        <div id="toastIcon" class="toast-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+        </div>
+        <div>
+            <div id="toastTitle" class="toast-title">Berhasil</div>
+            <div id="toastMsg" class="toast-msg">Notifikasi</div>
+        </div>
+    </div>
+
+    <!-- WHATSAPP CONFIRMATION MODAL -->
+    <div id="waConfirmModal" class="modal-backdrop">
+        <div class="modal-card">
+            <div class="modal-wa-icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                </svg>
+            </div>
+            <h3 class="modal-title">Pendaftaran Siap Dikirim!</h3>
+            <p class="modal-desc">
+                Kamu diarahkan ke chat <strong id="modalAdminLabel">ADMIN 1 AMF</strong> dengan format pendaftaran otomatis.
+            </p>
+            <div class="modal-steps">
+                <div class="modal-steps-title">Panduan Pengiriman di WhatsApp:</div>
+                <p>1. Tekan tombol <strong>KIRIM (Send)</strong> untuk mengirim teks format pendaftaran yang sudah otomatis terisi.</p>
+                <p>2. Langsung lampirkan &amp; kirim <strong>Foto Diri</strong> serta <strong>SS Profile Akun FF</strong> kamu di chat tersebut!</p>
+            </div>
+            <div class="modal-actions">
+                <a id="modalDirectWaLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-wa-go">
+                    <span>Lanjut ke WhatsApp</span>
+                </a>
+                <button type="button" class="btn-modal-close" onclick="closeWaModal()">Tutup</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* ==========================================================================
+           DATA SYARAT & KONFIGURASI ADMIN
+           ========================================================================== */
+        const syaratList = [
+            {
+                id: 'lv50',
+                title: 'LV AKUN MINIMAL 50+',
+                desc: 'Level akun Free Fire wajib minimal 50 ke atas.',
+                badge: 'WAJIB'
+            },
+            {
+                id: 'optes_co',
+                title: 'POINT OPTES CO 7/5,6',
+                desc: 'Wajib lolos minimal skor 7/5 atau 7/6 saat optes (Cowok).',
+                badge: 'COWOK'
+            },
+            {
+                id: 'optes_ce',
+                title: 'POINT OPTES CE 7/5',
+                desc: 'Wajib lolos minimal skor 7/5 saat optes (Cewek).',
+                badge: 'CEWEK'
+            },
+            {
+                id: 'siap_war',
+                title: 'SIAP WAR',
+                desc: 'Siap berkontribusi saat mabar, sparring, maupun war guild/CC.',
+                badge: 'KOMITMEN'
+            },
+            {
+                id: 'no_baper',
+                title: 'HAVE FUN NO BAPER',
+                desc: 'Main santai, asik, dan tidak mudah baper saat bercanda atau kalah.',
+                badge: 'MENTAL'
+            },
+            {
+                id: 'good_attitude',
+                title: 'GOOD ATITUDE',
+                desc: 'Menjaga etika, sopan santun, dan saling menghargai sesama player.',
+                badge: 'ATTITUDE'
+            },
+            {
+                id: 'no_cheat',
+                title: 'NO CHEAT',
+                desc: '100% skill murni! Dilarang keras memakai cheat, regedit, atau file tambahan.',
+                badge: 'PURE SKILL'
+            },
+            {
+                id: 'no_drama',
+                title: 'NO SK/DRAMA',
+                desc: 'Anti sindir-sindiran, anti cari masalah, dan bebas drama di grup.',
+                badge: 'SOLID'
+            },
+            {
+                id: 'friendly',
+                title: 'FRIENDLY TO ALL MEMBER',
+                desc: 'Ramah dan mudah berbaur dengan seluruh member AIMFLESH.',
+                badge: 'SOLIDARITAS'
+            }
+        ];
+
+        const adminTargets = {
+            admin1: { label: 'ADMIN 1 AMF', phone: '6285804012763' },
+            admin2: { label: 'ADMIN 2 AMF', phone: '6287765168871' }
+        };
+
+        let checkedIds = new Set();
+        let selectedGender = 'CO';
+        let selectedAdminKey = 'admin1';
+        let uploadedSelfPhoto = null;
+        let uploadedSSFile = null;
+
+        /* ==========================================================================
+           RENDER SYARAT JOIN CHECKLIST
+           ========================================================================== */
+        function renderSyarat() {
+            const grid = document.getElementById('syaratGrid');
+            grid.innerHTML = syaratList.map((item) => {
+                const isChecked = checkedIds.has(item.id);
+                return `
+                    <div class="syarat-card ${isChecked ? 'checked' : ''}"
+                         role="checkbox"
+                         aria-checked="${isChecked}"
+                         tabindex="0"
+                         onclick="toggleSyarat('${item.id}')"
+                         onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleSyarat('${item.id}')}">
+                        <div>
+                            <div class="syarat-card-top">
+                                <div class="syarat-icon" aria-hidden="true">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                                    </svg>
+                                </div>
+                                <div class="syarat-meta">
+                                    <span class="syarat-tag">${item.badge}</span>
+                                    <div class="syarat-checkbox" aria-hidden="true">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                            <polyline points="20 6 9 17 4 12"></polyline>
+                                        </svg>
+                                    </div>
+                                </div>
+                            </div>
+                            <h3 class="syarat-title">${item.title}</h3>
+                            <p class="syarat-desc">${item.desc}</p>
+                        </div>
+                        <div class="syarat-footer">
+                            <span>${isChecked ? 'Syarat Terpenuhi' : 'Klik Untuk Tandai'}</span>
+                            <span>${isChecked ? '✓' : '→'}</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            updateReadinessUI();
+            updatePreview();
+        }
+
+        function toggleSyarat(id) {
+            if (checkedIds.has(id)) {
+                checkedIds.delete(id);
+            } else {
+                checkedIds.add(id);
+            }
+            renderSyarat();
+        }
+
+        function toggleAllSyarat() {
+            if (checkedIds.size === syaratList.length) {
+                checkedIds.clear();
+            } else {
+                syaratList.forEach(item => checkedIds.add(item.id));
+            }
+            renderSyarat();
+        }
+
+        function updateReadinessUI() {
+            const total = syaratList.length;
+            const count = checkedIds.size;
+            const pct = Math.round((count / total) * 100);
+
+            document.getElementById('readinessText').textContent = `${count}/${total} Syarat Terpenuhi`;
+            document.getElementById('readinessBar').style.width = `${pct}%`;
+
+            const badge = document.getElementById('readinessBadge');
+            const btn = document.getElementById('checkAllBtn');
+
+            if (count === total) {
+                badge.innerHTML = `<span style="color:#34d399;font-weight:700;">Semua syarat terpenuhi! Siap daftar.</span>`;
+                btn.textContent = 'Reset Pilihan';
+            } else if (count >= 7) {
+                badge.innerHTML = `<span style="color:#ff7b00;font-weight:700;">Hampir lengkap! Lengkapi sisanya.</span>`;
+                btn.textContent = 'Centang Semua Syarat';
+            } else {
+                badge.textContent = 'Centang syarat yang sudah terpenuhi';
+                btn.textContent = 'Centang Semua Syarat';
+            }
+        }
+
+        /* ==========================================================================
+           INTERAKSI INPUT FORMULIR & UPLOAD
+           ========================================================================== */
+        function handleLevelInput() {
+            const val = parseInt(document.getElementById('ffLevel').value, 10);
+            const warn = document.getElementById('levelWarning');
+            if (!isNaN(val) && val < 50) {
+                warn.classList.add('show');
+            } else {
+                warn.classList.remove('show');
+            }
+            updatePreview();
+        }
+
+        function selectGender(gender) {
+            selectedGender = gender;
+            const btnCO = document.getElementById('btnCO');
+            const btnCE = document.getElementById('btnCE');
+            const tag = document.getElementById('genderTag');
+
+            if (gender === 'CO') {
+                btnCO.classList.add('active');
+                btnCE.classList.remove('active');
+                tag.textContent = 'OPTES: 7/5,6';
+            } else {
+                btnCE.classList.add('active');
+                btnCO.classList.remove('active');
+                tag.textContent = 'OPTES: 7/5';
+            }
+            updatePreview();
+        }
+
+        function selectAdmin(adminKey) {
+            selectedAdminKey = adminKey;
+            document.getElementById('btnAdmin1').classList.toggle('active', adminKey === 'admin1');
+            document.getElementById('btnAdmin2').classList.toggle('active', adminKey === 'admin2');
+            updatePreview();
+        }
+
+        function handleImageUpload(event, type) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            if (!file.type.startsWith('image/')) {
+                showToast('Format Salah', 'Harap pilih file gambar (JPG, PNG, WEBP).', true);
+                event.target.value = '';
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                if (type === 'self') {
+                    uploadedSelfPhoto = file;
+                    document.getElementById('selfPreviewImg').src = e.target.result;
+                    document.getElementById('selfFileName').textContent = file.name;
+                    document.getElementById('selfPlaceholder').style.display = 'none';
+                    document.getElementById('selfPreviewWrap').classList.add('show');
+                    document.getElementById('selfPhotoBox').classList.add('has-file');
+                    showToast('Foto Diri Siap', 'Foto diri berhasil diunggah.');
+                } else {
+                    uploadedSSFile = file;
+                    document.getElementById('ssPreviewImg').src = e.target.result;
+                    document.getElementById('ssFileName').textContent = file.name;
+                    document.getElementById('ssPlaceholder').style.display = 'none';
+                    document.getElementById('ssPreviewWrap').classList.add('show');
+                    document.getElementById('ssBox').classList.add('has-file');
+                    showToast('SS Profile Siap', 'Screenshot profile FF berhasil diunggah.');
+                }
+                updatePreview();
+            };
+            reader.readAsDataURL(file);
+        }
+
+        /* ==========================================================================
+           FORMAT PENDAFTARAN OTOMATIS & WHATSAPP REDIRECT
+           ========================================================================== */
+        function getFormattedText() {
+            const fullName = document.getElementById('fullName').value.trim() || '[Isi Nama]';
+            const age = document.getElementById('age').value.trim() || '[Isi Umur]';
+            const askot = document.getElementById('askot').value.trim() || '[Isi Askot]';
+            const introText = document.getElementById('introText').value.trim() || '[Isi Perkenalan Diri Singkat]';
+            const nick = document.getElementById('nickname').value.trim() || '[Isi Nickname FF]';
+            const id = document.getElementById('ffId').value.trim() || '[Isi ID FF]';
+            const level = document.getElementById('ffLevel').value.trim() || '[Isi Level]';
+            const targetOptes = selectedGender === 'CO' ? 'Cowok (CO) - Point Optes 7/5,6' : 'Cewek (CE) - Point Optes 7/5';
+
+            const photoStatus = uploadedSelfPhoto ? 'Siap dikirim di chat' : 'Belum diunggah';
+            const ssStatus = uploadedSSFile ? 'Siap dikirim di chat' : 'Belum diunggah';
+
+            const completedItems = syaratList.filter(item => checkedIds.has(item.id));
+            const syaratFormatted = completedItems.length > 0
+                ? completedItems.map(item => `✅ ${item.title}`).join('\n')
+                : '⚠️ Belum ada syarat yang dicentang';
+
+            return `[FORMAT PENDAFTARAN MEMBER AIMFLESH / AMF]
+Halo Admin AMF, saya ingin mendaftar join CC AIMFLESH!
+
+*DATA DIRI & PERKENALAN*
+• Nama : ${fullName}
+• Umur : ${age} Tahun
+• Askot : ${askot}
+• Perkenalan : ${introText}
+
+*DATA AKUN FREE FIRE*
+• Nickname FF : ${nick}
+• ID FF : ${id}
+• Level Akun : ${level}
+• Kategori Optes : ${targetOptes}
+
+*LAMPIRAN FOTO & SCREENSHOT*
+• Foto Diri : ${photoStatus}
+• SS Profile FF : ${ssStatus}
+
+*SYARAT JOIN YANG DIPENUHI (${completedItems.length}/${syaratList.length})*
+${syaratFormatted}
+
+Saya siap tes Pepeng Shoot murni (NO FILE / NO APLIKASI TAMBAHAN), siap war, no baper & no drama. Gass optes min! 🔥`;
+        }
+
+        function updatePreview() {
+            document.getElementById('formatPreview').textContent = getFormattedText();
+        }
+
+        function copyFormat() {
+            const text = getFormattedText();
+            const temp = document.createElement('textarea');
+            temp.value = text;
+            temp.style.position = 'fixed';
+            temp.style.left = '-9999px';
+            document.body.appendChild(temp);
+            temp.select();
+            try {
+                document.execCommand('copy');
+                showToast('Format Tersalin', 'Format pendaftaran berhasil disalin ke clipboard.');
+            } catch (err) {
+                showToast('Gagal Menyalin', 'Silakan salin manual dari kotak pratinjau.', true);
+            }
+            document.body.removeChild(temp);
+        }
+
+        function handleRegistrationSubmit() {
+            const fullName = document.getElementById('fullName').value.trim();
+            const ageVal = document.getElementById('age').value.trim();
+            const askot = document.getElementById('askot').value.trim();
+            const introText = document.getElementById('introText').value.trim();
+            const nick = document.getElementById('nickname').value.trim();
+            const id = document.getElementById('ffId').value.trim();
+            const levelVal = document.getElementById('ffLevel').value.trim();
+            const levelNum = parseInt(levelVal, 10);
+
+            if (!fullName) {
+                showToast('Nama Kosong', 'Harap isi Nama Lengkap atau Nama Panggilan kamu.', true);
+                document.getElementById('fullName').focus();
+                return;
+            }
+            if (!ageVal || parseInt(ageVal, 10) < 10) {
+                showToast('Umur Kosong', 'Harap isi umur kamu dengan benar.', true);
+                document.getElementById('age').focus();
+                return;
+            }
+            if (!askot) {
+                showToast('Askot Kosong', 'Harap isi Asal Kota (Askot) kamu.', true);
+                document.getElementById('askot').focus();
+                return;
+            }
+            if (!introText) {
+                showToast('Perkenalan Kosong', 'Isi perkenalan diri singkat terlebih dahulu.', true);
+                document.getElementById('introText').focus();
+                return;
+            }
+            if (!nick) {
+                showToast('Nickname FF Kosong', 'Harap isi Nickname Free Fire kamu.', true);
+                document.getElementById('nickname').focus();
+                return;
+            }
+            if (!id) {
+                showToast('ID FF Kosong', 'Harap isi ID Akun Free Fire kamu.', true);
+                document.getElementById('ffId').focus();
+                return;
+            }
+            if (!levelVal || isNaN(levelNum) || levelNum < 50) {
+                showToast('Level Minimal 50+', 'Level akun Free Fire wajib minimal 50 untuk join AMF.', true);
+                document.getElementById('ffLevel').focus();
+                return;
+            }
+            if (!uploadedSelfPhoto) {
+                showToast('Foto Diri Wajib', 'Harap unggah Foto Diri kamu terlebih dahulu.', true);
+                document.getElementById('selfPhotoBox').scrollIntoView({ behavior: 'smooth', block: 'center' });
+                return;
+            }
+            if (!uploadedSSFile) {
+                showToast('SS Profile Wajib', 'Harap unggah Screenshot (SS) Profile Akun FF.', true);
+                document.getElementById('ssBox').scrollIntoView({ behavior: 'smooth', block: 'center' });
+                return;
+            }
+            if (checkedIds.size === 0) {
+                showToast('Syarat Belum Dicentang', 'Centang syarat join yang sudah terpenuhi di atas.', true);
+                document.getElementById('syarat').scrollIntoView({ behavior: 'smooth' });
+                return;
+            }
+
+            const targetAdmin = adminTargets[selectedAdminKey];
+            const encodedText = encodeURIComponent(getFormattedText());
+            const waUrl = `https://wa.me/${targetAdmin.phone}?text=${encodedText}`;
+
+            document.getElementById('modalAdminLabel').textContent = targetAdmin.label;
+            document.getElementById('modalDirectWaLink').href = waUrl;
+            document.getElementById('waConfirmModal').classList.add('open');
+
+            showToast('Membuka WhatsApp...', 'Kirim format lalu lampirkan Foto Diri & SS Profile FF!');
+            window.open(waUrl, '_blank', 'noopener,noreferrer');
+        }
+
+        function closeWaModal() {
+            document.getElementById('waConfirmModal').classList.remove('open');
+        }
+
+        /* ==========================================================================
+           TOAST NOTIFICATION HANDLER
+           ========================================================================== */
+        let toastTimer;
+        function showToast(title, message, isError = false) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastTitle').textContent = title;
+            document.getElementById('toastMsg').textContent = message;
+
+            toast.classList.toggle('error', isError);
+            toast.classList.add('show');
+
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3500);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderSyarat();
+        });
+    </script>
+</body>
+</html>
+```
